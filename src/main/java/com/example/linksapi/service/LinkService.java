@@ -181,4 +181,48 @@ public class LinkService {
             throw new RuntimeException("Link not found with id: " + id);
         }
     }
+    
+    // User-specific methods
+    
+    /**
+     * Get all links for a specific user (ordered for public profile)
+     */
+    public List<Link> getUserLinks(String username) {
+        return linkRepository.findByUserUsernameAndIsActiveTrueOrderByDisplayOrderAsc(username);
+    }
+    
+    /**
+     * Get all links for a user by user ID
+     */
+    public List<Link> getUserLinksById(Long userId) {
+        return linkRepository.findByUserIdAndIsActiveTrueOrderByDisplayOrderAsc(userId);
+    }
+    
+    /**
+     * Get featured links for a specific user
+     */
+    public List<Link> getUserFeaturedLinks(String username) {
+        return linkRepository.findByUserUsernameAndIsActiveTrueAndIsFeaturedTrueOrderByDisplayOrderAsc(username);
+    }
+    
+    /**
+     * Get links by platform for a specific user
+     */
+    public List<Link> getUserLinksByPlatform(String username, String platform) {
+        return linkRepository.findByUserUsernameAndPlatformAndIsActiveTrueOrderByDisplayOrderAsc(username, platform);
+    }
+    
+    /**
+     * Get count of active links for a user
+     */
+    public long getUserLinksCount(String username) {
+        return linkRepository.countByUserUsernameAndIsActiveTrue(username);
+    }
+    
+    /**
+     * Get count of active links for a user by ID
+     */
+    public long getUserLinksCountById(Long userId) {
+        return linkRepository.countByUserIdAndIsActiveTrue(userId);
+    }
 }

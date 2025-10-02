@@ -1,5 +1,6 @@
 package com.example.linksapi.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -64,6 +65,12 @@ public class Link {
     
     @Column(name = "is_active")
     private Boolean isActive = true;
+    
+    // User relationship - many links belong to one user
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    @JsonBackReference
+    private User user;
     
     // Default constructor
     public Link() {
@@ -206,6 +213,14 @@ public class Link {
         this.clickCount = (this.clickCount == null) ? 1L : this.clickCount + 1L;
     }
     
+    public User getUser() {
+        return user;
+    }
+    
+    public void setUser(User user) {
+        this.user = user;
+    }
+    
     @Override
     public String toString() {
         return "Link{" +
@@ -222,6 +237,7 @@ public class Link {
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +
                 ", isActive=" + isActive +
+                ", userId=" + (user != null ? user.getId() : null) +
                 '}';
     }
 }

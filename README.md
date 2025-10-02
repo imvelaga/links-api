@@ -1,6 +1,6 @@
-# Links API
+# 🔗 Personal Link Hub API
 
-> A modern REST API for managing web links built with Spring Boot and PostgreSQL.
+> A modern Spring Boot REST API for managing your personal social media links - like Linktree but for developers! Built with Java 17, Spring Boot 3, and PostgreSQL.
 
 ## 🚀 Quick Start
 

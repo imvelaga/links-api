@@ -43,4 +43,33 @@ public interface LinkRepository extends JpaRepository<Link, Long> {
     
     // Find active links by platform ordered by display order
     List<Link> findByPlatformAndIsActiveTrueOrderByDisplayOrderAsc(String platform);
+    
+    // User-specific queries
+    
+    // Find all links for a specific user
+    List<Link> findByUserUsernameOrderByDisplayOrderAsc(String username);
+    
+    // Find active links for a specific user
+    List<Link> findByUserUsernameAndIsActiveTrueOrderByDisplayOrderAsc(String username);
+    
+    // Find featured links for a specific user
+    List<Link> findByUserUsernameAndIsActiveTrueAndIsFeaturedTrueOrderByDisplayOrderAsc(String username);
+    
+    // Find links by platform for a specific user
+    List<Link> findByUserUsernameAndPlatformAndIsActiveTrueOrderByDisplayOrderAsc(String username, String platform);
+    
+    // Find links by user ID
+    List<Link> findByUserIdOrderByDisplayOrderAsc(Long userId);
+    
+    // Find active links by user ID
+    List<Link> findByUserIdAndIsActiveTrueOrderByDisplayOrderAsc(Long userId);
+    
+    // Find featured links by user ID
+    List<Link> findByUserIdAndIsActiveTrueAndIsFeaturedTrueOrderByDisplayOrderAsc(Long userId);
+    
+    // Count active links for a user
+    long countByUserUsernameAndIsActiveTrue(String username);
+    
+    // Count active links for a user by ID
+    long countByUserIdAndIsActiveTrue(Long userId);
 }
